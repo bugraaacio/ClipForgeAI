@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>ClipForge AI v5.0 Pro</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(17, 24, 39, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #6366f1;
+      --accent2: #10b981;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top right, #1e1b4b, var(--bg) 55%); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+    .sidebar { width: 250px; background: rgba(10, 14, 26, 0.9); border-right: 1px solid var(--border); padding: 24px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #ec4899); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+    .brand h1 { font-size: 18px; letter-spacing: -0.5px; }
+    .badge { font-size: 10px; background: #10b98122; color: #34d399; padding: 2px 7px; border-radius: 99px; border: 1px solid #10b98144; }
+    .nav-btn { padding: 11px 14px; border-radius: 10px; border: none; background: transparent; color: var(--muted); text-align: left; font-size: 14px; cursor: pointer; transition: 0.2s; }
+    .nav-btn:hover, .nav-btn.active { background: rgba(99, 102, 241, 0.16); color: #fff; font-weight: 600; }
+    .main { flex: 1; padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; backdrop-filter: blur(16px); }
+    .dropzone { border: 2px dashed rgba(99, 102, 241, 0.5); border-radius: 16px; padding: 44px 20px; text-align: center; cursor: pointer; transition: 0.25s; background: rgba(99, 102, 241, 0.04); }
+    .dropzone:hover { border-color: #818cf8; background: rgba(99, 102, 241, 0.1); }
+    .dropzone h2 { font-size: 20px; margin-bottom: 6px; }
+    .dropzone p { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .toggle { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.03); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+    .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .field input[type="text"], .field select { background: rgba(0,0,0,0.35); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13px; outline: none; }
+    .field input[type="range"] { accent-color: var(--accent); }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; border: none; padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 18px; transition: 0.2s; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .progress-wrap { margin-top: 14px; display: none; }
+    .bar-bg { height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #10b981); transition: width 0.3s; }
+    .status-txt { font-size: 12px; color: #34d399; margin-top: 8px; }
+    .clip-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }
+    .clip-item small { color: var(--muted); }
+    .btn-sm { background: #2563eb; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .footer-info { margin-top: auto; font-size: 11px; color: var(--muted); padding: 10px; background: rgba(255,255,255,0.03); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>ClipForge AI</h1>
+        <span class="badge">v5.0 PRO</span>
+      </div>
+    </div>
+    <button class="nav-btn active" onclick="showTab('autopilot', this)">🚀 Auto-Pilot Stüdyo</button>
+    <button class="nav-btn" onclick="showTab('clips', this)">📚 Üretilen Klipler</button>
+    <button class="nav-btn" onclick="showTab('settings', this)">⚙️ Ayarlar</button>
+    <button class="nav-btn" onclick="openFolder()">📂 Çıktı Klasörünü Aç</button>
+    <div class="footer-info">
+      <strong>RTX NVENC</strong> aktif<br/>Hibrit Ses + Görsel AI<br/>Oto Facecam Takibi
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- AUTO-PILOT -->
+    <section id="tab-autopilot">
+      <div class="card">
+        <div class="dropzone" onclick="pickVideo()">
+          <h2 id="fileTitle">📁 Oyun Kaydını Seç veya Sürükle</h2>
+          <p id="fileSub">MP4, MKV, MOV desteklenir • Ses + Kill-Feed + AI Facecam otomatik analiz edilir</p>
+        </div>
+
+        <div class="grid">
+          <label class="toggle"><input type="checkbox" id="opt-jumpcut" checked /> ⚡ Oto Jump Cut</label>
+          <label class="toggle"><input type="checkbox" id="opt-karaoke" checked /> ✨ Karaoke Altyazı</label>
+          <label class="toggle"><input type="checkbox" id="opt-impact" checked /> 💥 Zoom / Shake</label>
+          <label class="toggle"><input type="checkbox" id="opt-thumb" checked /> 📸 Kapak (.jpg)</label>
+          <label class="toggle"><input type="checkbox" id="opt-txt" checked /> 📄 Başlık / TXT</label>
+          <label class="toggle"><input type="checkbox" id="opt-gpu" checked /> 🚀 RTX NVENC</label>
+        </div>
+
+        <button class="btn-primary" id="runBtn" onclick="startPipeline()">🚀 Tek Tıkla Pro Shorts Paketi Üret</button>
+
+        <div class="progress-wrap" id="progWrap">
+          <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+          <div class="status-txt" id="statusTxt">Hazırlanıyor...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KLİPLER -->
+    <section id="tab-clips" style="display:none;">
+      <div class="card">
+        <h2 style="margin-bottom:14px;">📚 Üretilen Klipler</h2>
+        <div id="clipsList"><p style="color:#9ca3af;">Henüz klip listelenmedi.</p></div>
+      </div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="tab-settings" style="display:none;">
+      <div class="card">
+        <h2 style="margin-bottom:18px;">⚙️ Pipeline & Yayın Ayarları</h2>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label>Ses Zirve Eşiği: <span id="thrVal">%65</span></label>
+              <input type="range" id="set-threshold" min="0.30" max="0.90" step="0.01" value="0.65"
+                oninput="document.getElementById('thrVal').innerText = '%' + Math.round(this.value * 100)" />
+            </div>
+            <div class="field">
+              <label>9:16 Dikey Format</label>
+              <select id="set-mode">
+                <option value="blur_bg">Bulanık Arka Plan (Tam Oyun)</option>
+                <option value="center_crop">Merkezden Tam Kırpma (Zoom)</option>
+                <option value="split_facecam">Facecam Üstte / Oyun Altta</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Filigran Yazısı</label>
+              <input type="text" id="set-watermark" value="kick.com/pat16nce" placeholder="kick.com/kullanici" />
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label>Altyazı Dili</label>
+              <select id="set-lang">
+                <option value="tr">Türkçe (TR)</option>
+                <option value="en">İngilizce (EN)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Altyazı Vurgu Rengi</label>
+              <select id="set-color">
+                <option value="Sarı">Sarı</option>
+                <option value="Beyaz">Beyaz</option>
+                <option value="Neon Yeşil">Neon Yeşil</option>
+                <option value="Açık Mavi">Açık Mavi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Canlı Kısayol & Süre</label>
+              <div style="display:flex; gap:8px;">
+                <select id="set-hotkey" style="flex:1;">
+                  <option value="F8">F8</option>
+                  <option value="F9" selected>F9</option>
+                  <option value="F10">F10</option>
+                  <option value="F11">F11</option>
+                </select>
+                <select id="set-duration" style="flex:1;">
+                  <option value="15 sn">15 sn</option>
+                  <option value="20 sn" selected>20 sn</option>
+                  <option value="30 sn">30 sn</option>
+                  <option value="45 sn">45 sn</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="saveSettings()">💾 Ayarları Kaydet</button>
+        <div class="status-txt" id="saveMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let selectedPath = "";
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-autopilot').style.display = name === 'autopilot' ? 'block' : 'none';
+      document.getElementById('tab-clips').style.display = name === 'clips' ? 'block' : 'none';
+      document.getElementById('tab-settings').style.display = name === 'settings' ? 'block' : 'none';
+      if (name === 'clips') loadClips();
+      if (name === 'settings') loadSettings();
+    }
+
+    async function pickVideo() {
+      const res = await window.pywebview.api.pick_video();
+      if (res && res.path) {
+        selectedPath = res.path;
+        document.getElementById('fileTitle').innerText = "🎬 " + res.name;
+        document.getElementById('fileSub').innerText = "Otomatik analiz ve Pro Pipeline için hazır.";
+      }
+    }
+
+    async function loadSettings() {
+      const cfg = await window.pywebview.api.get_settings();
+      if (!cfg) return;
+      if (cfg.threshold !== undefined) {
+        document.getElementById('set-threshold').value = cfg.threshold;
+        document.getElementById('thrVal').innerText = '%' + Math.round(cfg.threshold * 100);
+      }
+      if (cfg.mode) document.getElementById('set-mode').value = cfg.mode;
+      if (cfg.watermark_text !== undefined) document.getElementById('set-watermark').value = cfg.watermark_text;
+      if (cfg.sub_lang) document.getElementById('set-lang').value = cfg.sub_lang.toLowerCase();
+      if (cfg.sub_color) document.getElementById('set-color').value = cfg.sub_color;
+      if (cfg.hotkey) document.getElementById('set-hotkey').value = cfg.hotkey;
+      if (cfg.hotkey_duration) document.getElementById('set-duration').value = cfg.hotkey_duration;
+    }
+
+    async function saveSettings() {
+      const payload = {
+        threshold: parseFloat(document.getElementById('set-threshold').value),
+        mode: document.getElementById('set-mode').value,
+        watermark_text: document.getElementById('set-watermark').value.trim(),
+        sub_lang: document.getElementById('set-lang').value.toUpperCase(),
+        sub_color: document.getElementById('set-color').value,
+        hotkey: document.getElementById('set-hotkey').value,
+        hotkey_duration: document.getElementById('set-duration').value,
+      };
+      await window.pywebview.api.save_settings(payload);
+      document.getElementById('saveMsg').innerText = "✅ Ayarlar kaydedildi.";
+      setTimeout(() => document.getElementById('saveMsg').innerText = "", 2500);
+    }
+
+    async function startPipeline() {
+      if (!selectedPath) { alert("Önce bir video seçin!"); return; }
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+      document.getElementById('progWrap').style.display = 'block';
+      document.getElementById('barFill').style.width = '5%';
+      document.getElementById('statusTxt').innerText = 'Motor başlatılıyor...';
+
+      const opts = {
+        jump_cut: document.getElementById('opt-jumpcut').checked,
+        karaoke: document.getElementById('opt-karaoke').checked,
+        impact_fx: document.getElementById('opt-impact').checked,
+        thumbnail: document.getElementById('opt-thumb').checked,
+        metadata_txt: document.getElementById('opt-txt').checked,
+        use_gpu: document.getElementById('opt-gpu').checked,
+        threshold: parseFloat(document.getElementById('set-threshold').value),
+        mode: document.getElementById('set-mode').value,
+        watermark: document.getElementById('set-watermark').value.trim(),
+        lang: document.getElementById('set-lang').value,
+      };
+      await window.pywebview.api.run_pipeline(selectedPath, opts);
+    }
+
+    function updateProgress(pct, msg) {
+      document.getElementById('barFill').style.width = pct + '%';
+      document.getElementById('statusTxt').innerText = msg;
+      if (pct >= 100) {
+        document.getElementById('runBtn').disabled = false;
+        loadClips();
+      }
+    }
+
+    async function loadClips() {
+      const list = await window.pywebview.api.get_clips();
+      const box = document.getElementById('clipsList');
+      if (!list || !list.length) {
+        box.innerHTML = '<p style="color:#9ca3af;">Henüz klip yok.</p>';
+        return;
+      }
+      box.innerHTML = list.map(c => `
+        <div class="clip-item">
+          <div>
+            <strong>${c.name}</strong><br/>
+            <small>Hype: %${c.hype} • ${c.mode}</small>
+          </div>
+          <button class="btn-sm" onclick="window.pywebview.api.open_file('${c.path.replace(/\\/g, "\\\\")}')">▶ İzle</button>
+        </div>
+      `).join('');
+    }
+
+    function openFolder() { window.pywebview.api.open_output_folder(); }
+  </script>
+</body>
+</html>

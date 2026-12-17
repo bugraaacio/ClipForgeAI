@@ -1,0 +1,4 @@
+numpy
+scipy
+customtkinter
+faster-whisper

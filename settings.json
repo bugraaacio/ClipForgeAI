@@ -1,0 +1,15 @@
+{
+  "threshold": 0.65,
+  "mode": "blur_bg",
+  "cam_corner": "Sol Üst",
+  "use_gpu": true,
+  "normalize_audio": true,
+  "auto_sub": true,
+  "sub_lang": "TR",
+  "sub_color": "Sarı",
+  "watermark_enabled": true,
+  "watermark_text": "kick.com/pat16nce",
+  "live_hotkey_enabled": true,
+  "hotkey": "F9",
+  "hotkey_duration": "20 sn"
+}
